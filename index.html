@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 PDF → 🎥 Learning Video - Instant Teacher Videos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-magic"></i> PDF to Teacher Video</h1>
+            <p>Transform any PDF into engaging learning videos with AI teacher voice in 60 seconds!</p>
+        </header>
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <p>📁 Drag & Drop PDF or <span class="click-here" id="clickUpload">Click to Upload</span></p>
+                <input type="file" id="pdfInput" accept=".pdf" hidden>
+            </div>
+            <div class="progress-bar" id="progressBar" style="display: none;">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settingsPanel" style="display: none;">
+            <h3><i class="fas fa-cog"></i> Customize Your Video</h3>
+            <div class="setting-group">
+                <label>Voice Style:</label>
+                <select id="voiceStyle">
+                    <option value="teacher">📚 Friendly Teacher</option>
+                    <option value="storyteller">📖 Storyteller</option>
+                    <option value="professional">💼 Professional</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>Video Length:</label>
+                <select id="videoLength">
+                    <option value="short">1-2 min (Quick Summary)</option>
+                    <option value="medium" selected>3-5 min (Complete Lesson)</option>
+                    <option value="long">5-10 min (Detailed)</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>Language:</label>
+                <select id="language">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="es">Spanish</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button class="generate-btn" id="generateBtn" style="display: none;" disabled>
+            <i class="fas fa-video"></i> Generate Learning Video
+        </button>
+
+        <!-- Preview & Download -->
+        <div class="video-preview" id="videoPreview" style="display: none;">
+            <h3><i class="fas fa-play-circle"></i> Your Learning Video is Ready!</h3>
+            <video id="previewVideo" controls style="width: 100%; max-width: 800px; border-radius: 12px;"></video>
+            <div class="download-buttons">
+                <button class="download-btn primary" id="downloadMP4">
+                    <i class="fas fa-download"></i> Download MP4
+                </button>
+                <button class="download-btn secondary" id="shareBtn">
+                    <i class="fas fa-share"></i> Share Video
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Animation -->
+        <div class="loading" id="loadingSpinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>AI is creating your perfect teacher video... <span id="loadingText">Extracting text</span></p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
